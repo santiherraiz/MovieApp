@@ -1,4 +1,5 @@
-import { Movie } from "../movie.interface";
+import { CompleteMovie, Movie } from "../movie.interface";
+import { MovieDBMovieResponse } from "../moviedb-movie.response";
 import { Result } from "../moviedb-response";
 
 export class MovieMapper{
@@ -8,9 +9,26 @@ export class MovieMapper{
             title: movie.title,
             description: movie.overview,
             releaseDate: new Date(movie.release_date),
-            raiting: movie.vote_count,
+            rating: movie.vote_count,
             poster: `https://image.tmdb.org/t/p/w500${movie.poster_path}`,
             backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
+        }
+    }
+
+    static fromMovieDBToCompleteMovie = (movie: MovieDBMovieResponse): CompleteMovie => {
+        return {
+            id: movie.id,
+            title: movie.title,
+            description: movie.overview,
+            rating: movie.vote_average,
+            releaseDate: new Date(movie.release_date),
+            poster: `https://image.tmdb.org/t/p/w500${movie.poster_path}`,
+            backdrop: `https://image.tmdb.org/t/p/w500${movie.backdrop_path}`,
+            budget: movie.budget,
+            duration: movie.runtime,
+            genres: movie.genres.map((genre) => genre.name),
+            originalTitle: movie.original_title,
+            productionCompanies: movie.production_companies.map((company) => company.name),
         }
     }
 }

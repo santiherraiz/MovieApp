@@ -1,22 +1,14 @@
-import { nowPlayingAction } from "@/core/actions/movies/now-playing.action"
-import { popularMoviesAction } from "@/core/actions/movies/popular.action"
+import { getMovieByIdAction } from "@/core/actions/movie/get-movie-by-id.action"
 import { useQuery } from "@tanstack/react-query"
 
-export const useMovies = () => {
-    const nowPlayingQuiery = useQuery({
-            queryKey: ['movies', 'nowPlaying'],
-            queryFn: nowPlayingAction,
-            staleTime: 1000 * 60 * 60 * 24
-        })
-
-    const popularMoviesQuery = useQuery({
-        queryKey: ['movies', 'popular'],
-        queryFn: popularMoviesAction,
-        staleTime: 1000 * 60 * 60 * 24
+export const useMovie = (id: number | string) => {
+    const movieQuery = useQuery({
+        queryKey: ['movies', id],
+        queryFn: () => getMovieByIdAction(id),
+        staleTime: 1000 * 60 * 60 * 24,
     })
 
-        return {
-            nowPlayingQuiery,
-            popularMoviesQuery
-        }
+    return {
+        movieQuery,
+    }
 }
